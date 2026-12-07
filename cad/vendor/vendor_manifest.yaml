@@ -1,0 +1,57 @@
+# WyzeScan Vendor CAD Manifest — Phase 1 (Browser Download Queue)
+# Status column: pending | downloaded | audited
+# All files land in cad/vendor/<part_id>.step unless noted.
+
+mcmaster:
+  - id: turntable_bearing
+    part_no: "6031K16"
+    desc: Sleve Bearing 4" OD x 1/4" x 1-1/2" (or 6031K17 6" OD)
+    url: https://www.mcmaster.com/6031K16/
+    status: pending
+  - id: stepper_motor
+    part_no: "6627T99"   # representative NEMA 17; confirm exact spec (1.5 A/phase) on page
+    desc: High-Torque Stepper Motor NEMA 17
+    url: https://www.mcmaster.com/screw-socket-products/steps/  # browse to exact page
+    status: pending
+  - id: extrusion_2020
+    part_no: "47065T…"   # 2020 aluminum extrusion, stock length TBD
+    desc: 2020 T-Slotted Extrusion
+    status: pending
+  - id: psu
+    part_no: TBD
+    desc: 24V DC 2.5A-5A Switching Supply (desktop brick or panel-mount)
+    status: pending
+  - id: fasteners_m3_m5
+    part_no: TBD
+    desc: M3/M5 screws + drop-in T-nuts
+    status: pending
+
+grabcad:
+  - id: esp32_wroom_devkit
+    query: "ESP32 DevKit V1"
+    status: pending
+  - id: pi_pico_w
+    query: "Raspberry Pi Pico W"
+    status: pending
+  - id: a4988_carrier
+    query: "A4988 StepStick"
+    status: pending
+  - id: lm2596_buck
+    query: "LM2596 module"
+    status: pending
+  - id: wyze_cam_v2
+    query: "Wyze Cam v2"
+    status: pending
+  - id: wyze_cam_pan_v1
+    query: "Wyze Cam Pan"
+    status: pending
+  - id: nema17_alt
+    query: "17HS4401 NEMA 17"
+    status: pending
+
+# BOM-only items (no CAD, listed here for completeness)
+bom_only:
+  - GT2 belt loop
+  - Dupont/JST wiring
+  - 2.1mm barrel plug
+  - Wiring loom / heat shrink

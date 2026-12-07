@@ -1,0 +1,53 @@
+platter_diameter_mm: 160.0
+charuco_square_mm: 20.0
+charuco_marker_mm: 15.0
+isp:
+  iso_gain: 0
+  isp_gain: 0
+  exposure_us: 8333
+  wb_red_gain: 145
+  wb_blue_gain: 135
+  disable_denoise: true
+  sharpness: 128
+turntable:
+  hostname: wyze-turntable.local
+  http_port: 80
+  steps_per_360: 2400
+  settle_seconds: 0.5
+  auto_rewind: true
+cameras:
+- cam_id: cam1
+  hostname: wyze-cam-1.local
+  elevation_deg: 10.0
+  radius_mm: 240.0
+  http_port: 80
+  username: root
+  password: thingino
+- cam_id: cam2
+  hostname: wyze-cam-2.local
+  elevation_deg: 25.0
+  radius_mm: 240.0
+  http_port: 80
+  username: root
+  password: thingino
+- cam_id: cam3
+  hostname: wyze-cam-3.local
+  elevation_deg: 40.0
+  radius_mm: 240.0
+  http_port: 80
+  username: root
+  password: thingino
+- cam_id: cam4
+  hostname: wyze-cam-4.local
+  elevation_deg: 55.0
+  radius_mm: 240.0
+  http_port: 80
+  username: root
+  password: thingino
+- cam_id: cam5
+  hostname: wyze-cam-5.local
+  elevation_deg: 70.0
+  radius_mm: 240.0
+  http_port: 80
+  username: root
+  password: thingino

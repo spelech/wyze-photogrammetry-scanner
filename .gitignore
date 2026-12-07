@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+/cad/tmp/
+/scans/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/public/downloads/
+docs/public/renders/
+docs/public/icon.svg
+test-results/
+playwright-report/
