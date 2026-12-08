@@ -56,7 +56,7 @@ def build_m12_focus_ring() -> bd.Shape:
     ear_insert = (
         bd.Pos(RING_OUTER_D / 2.0 + 3.0, 4.5, RING_HEIGHT / 2.0)
         * bd.Rot(90, 0, 0)
-        * m3_heatset_cutter(depth=3.8)
+        * m3_heatset_cutter(depth=4.4)
     )
     ear_hole = (
         bd.Pos(RING_OUTER_D / 2.0 + 3.0, 0.0, RING_HEIGHT / 2.0)

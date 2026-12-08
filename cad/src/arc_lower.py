@@ -69,13 +69,13 @@ def build_arc_lower() -> bd.Shape:
                 bd.Pos(cx, cy, ARC_WIDTH_Z)
                 * bd.Rot(0, 0, deg)
                 * bd.Pos(0.0, dy_local, 0.0)
-                * m3_heatset_cutter(depth=8.0)
+                * m3_heatset_cutter(depth=4.4)
             )
             thru = (
                 bd.Pos(cx, cy, ARC_WIDTH_Z / 2.0)
                 * bd.Rot(0, 0, deg)
                 * bd.Pos(0.0, dy_local, 0.0)
-                * m3_clearance_cutter(ARC_WIDTH_Z, counterbore_depth=3.0)
+                * m3_clearance_cutter(ARC_WIDTH_Z)
             )
             station_inserts.append(ins)
             station_inserts.append(thru)
@@ -120,14 +120,14 @@ def build_arc_lower() -> bd.Shape:
     lap_cut = (
         bd.Pos(sx, sy, ARC_WIDTH_Z * 0.75 + 0.5)
         * bd.Rot(0, 0, ARC_SPLIT_ANGLE)
-        * bd.Box(ARC_RADIAL_THICK + 10.0, 32.0, ARC_WIDTH_Z / 2.0 + 1.0)
+        * bd.Box(ARC_RADIAL_THICK + 12.0, 40.0, ARC_WIDTH_Z / 2.0 + 1.0)
     )
     lap_inserts = bd.Compound(
         children=[
             bd.Pos(sx, sy, ARC_WIDTH_Z / 2.0)
             * bd.Rot(0, 0, ARC_SPLIT_ANGLE)
             * bd.Pos(dx_l, dy_l, 0.0)
-            * m3_heatset_cutter(depth=8.0)
+            * m3_heatset_cutter(depth=4.4)
             for dx_l in (-5.0, 5.0)
             for dy_l in (-4.0, 6.0)
         ]

@@ -13,7 +13,7 @@ interface PartItem {
   stepHref: string
 }
 
-const printedParts: PartItem[] = [
+const compactParts: PartItem[] = [
   {
     stlFile: 'pan_dock_base.stl',
     stepFile: 'pan_dock_base.step',
@@ -83,7 +83,7 @@ const printedParts: PartItem[] = [
   {
     stlFile: 'm12_focus_ring.stl',
     stepFile: 'm12_focus_ring.step',
-    title: '7. M12 Macro Focus Gear Ring (240 mm Working Distance)',
+    title: '7. M12 Macro Focus Gear Ring (200–240 mm Working Distance)',
     qty: '5×',
     bbox: '34.4 × 28.0 × 7.0 mm',
     inserts: '1× M3 insert each (5 total)',
@@ -93,19 +93,101 @@ const printedParts: PartItem[] = [
   }
 ]
 
+const extrusionParts: PartItem[] = [
+  {
+    stlFile: 'turntable_base.stl',
+    stepFile: 'turntable_base.step',
+    title: 'Turntable Base (NEMA 17 + 6031K16 Bearing Saddle)',
+    qty: '1×',
+    bbox: '140.0 × 140.0 × 71.2 mm',
+    inserts: '4× M3 heat-set inserts',
+    orientation: 'Flat on bed (0 supports)',
+    stlHref: '/downloads/stl/turntable_base.stl',
+    stepHref: '/downloads/step/turntable_base.step'
+  },
+  {
+    stlFile: 'platter_v2.stl',
+    stepFile: 'platter_v2.step',
+    title: 'Direct-Drive Platter v2 (9506T2 Collar-Keyed Hub)',
+    qty: '1×',
+    bbox: '160.0 × 160.0 × 15.0 mm',
+    inserts: '1× M3 heat-set insert',
+    orientation: 'Upside-down on Ø160 mm flat face (0 supports)',
+    stlHref: '/downloads/stl/platter_v2.stl',
+    stepHref: '/downloads/step/platter_v2.step'
+  },
+  {
+    stlFile: 'electronics_bay.stl',
+    stepFile: 'electronics_bay.step',
+    title: 'Dual-Rail Electronics Bay (Mean Well RD-50B + MCU + Stepper)',
+    qty: '1×',
+    bbox: '112.0 × 104.0 × 23.2 mm',
+    inserts: '6× M3 heat-set inserts',
+    orientation: 'Flat on bed (0 supports)',
+    stlHref: '/downloads/stl/electronics_bay.stl',
+    stepHref: '/downloads/step/electronics_bay.step'
+  },
+  {
+    stlFile: 'arch_knuckle.stl',
+    stepFile: 'arch_knuckle.step',
+    title: '2020 Arch Knuckle Gusset Plate (Option C Direct-Bolted)',
+    qty: '3×',
+    bbox: '0° / 40° / 78° gussets',
+    inserts: '0 inserts (uses M5 T-nuts)',
+    orientation: 'Flat on bed (0 supports)',
+    stlHref: '/downloads/stl/arch_knuckle.stl',
+    stepHref: '/downloads/step/arch_knuckle.step'
+  },
+  {
+    stlFile: 'camera_boom_bracket.stl',
+    stepFile: 'camera_boom_bracket.step',
+    title: '2020 Camera Boom Bracket (Option A / B Variant)',
+    qty: '1×',
+    bbox: '2020 T-slot mount',
+    inserts: 'M5 T-nut mount',
+    orientation: 'Flat on bed (0 supports)',
+    stlHref: '/downloads/stl/camera_boom_bracket.stl',
+    stepHref: '/downloads/step/camera_boom_bracket.step'
+  }
+]
+
 const assemblyAndCalibration = [
   {
     file: 'wyze_scanner_assembly.step',
-    badge: 'Full Rig STEP · 344 × 160 × 381.5 mm',
-    title: 'Full Scanner Assembly (STEP)',
-    desc: 'Complete parametric build123d STEP assembly of all 7 printed modules with reference Wyze Cam v2 and Cam Pan envelopes.',
+    badge: 'Compact Printed Rig · STEP',
+    title: 'Compact Printed Rig Assembly (STEP)',
+    desc: 'Full parametric build123d STEP assembly of the 7-part Wyze Cam Pan turntable rig.',
     href: '/downloads/step/wyze_scanner_assembly.step',
     primary: true
   },
   {
+    file: 'turntable_v2.step',
+    badge: 'Option C · 2020 Direct-Bolted Arch',
+    title: '2020 Extrusion Rig — Option C (STEP)',
+    desc: 'Master 2020 aluminum T-slot assembly with 6031K16 bearing, NEMA 17, Mean Well RD-50B, and 3-segment bolted arch.',
+    href: '/downloads/step/turntable_v2.step',
+    primary: true
+  },
+  {
+    file: 'turntable_v2_printed_arc.step',
+    badge: 'Option B · 2020 Base + Printed Arc',
+    title: '2020 Base + Printed Arc (STEP)',
+    desc: 'Hybrid variation combining the 2020 NEMA 17 base with the 3D-printed circular camera arc.',
+    href: '/downloads/step/turntable_v2_printed_arc.step',
+    primary: false
+  },
+  {
+    file: 'turntable_v2_3seg.step',
+    badge: 'Option A · Full McMaster Pivot Arch',
+    title: '2020 Pivot Arch — Option A (STEP)',
+    desc: 'Full McMaster 5537T82 locking pivot + 3136N53 camera rotation mount assembly.',
+    href: '/downloads/step/turntable_v2_3seg.step',
+    primary: false
+  },
+  {
     file: 'wyze_scanner_assembly.glb',
     badge: '3D glTF 2.0 Assembly',
-    title: 'Full Scanner Assembly (GLB)',
+    title: 'Compact Rig 3D Viewer Bundle (GLB)',
     desc: 'Lightweight 3D glTF 2.0 binary scene for instant inspection in desktop or browser 3D viewers.',
     href: '/downloads/glb/wyze_scanner_assembly.glb',
     primary: false
@@ -114,7 +196,7 @@ const assemblyAndCalibration = [
     file: 'charuco_platter_160mm.svg',
     badge: '1:1 Metric Calibration Target',
     title: '160 mm ChArUco Platter Mat (SVG)',
-    desc: 'Print at 100% scale on matte paper or sticker stock, verify the 50.0 mm calibration bar with calipers, and mount on turntable_platter.stl.',
+    desc: 'Print at 100% scale on matte paper or sticker stock, verify the 50.0 mm calibration bar with calipers, and mount on either platter.',
     href: '/downloads/calibration/charuco_platter_160mm.svg',
     primary: true
   }
@@ -123,12 +205,12 @@ const assemblyAndCalibration = [
 
 <template>
   <div>
-    <h2>1. Printable Parts (7 Zero-Support STLs &amp; Parametric STEPs)</h2>
+    <h2>1. Compact Printed Rig (7 Zero-Support STLs &amp; STEPs)</h2>
     <p class="dl-lead">
-      All 7 modules fit on a <strong>Prusa MK3.5S (250 × 210 × 210 mm)</strong> build sheet using <strong>0.20 mm layer height</strong>, <strong>4 perimeters</strong>, and <strong>25% gyroid infill</strong> in matte dark grey/black PETG or PLA.
+      Minimal-hardware build using a stock Wyze Cam Pan v1 as the motorized turntable. All parts print flat on a <strong>Prusa MK3.5S (250 × 210 × 210 mm)</strong> with <strong>0.20 mm layer height</strong>, <strong>4 perimeters</strong>, and <strong>25% gyroid infill</strong>.
     </p>
     <div class="dl-grid">
-      <div v-for="p in printedParts" :key="p.stlFile" class="dl-card">
+      <div v-for="p in compactParts" :key="p.stlFile" class="dl-card">
         <div>
           <div class="dl-top">
             <code>{{ p.stlFile }}</code>
@@ -152,7 +234,36 @@ const assemblyAndCalibration = [
       </div>
     </div>
 
-    <h2>2. Full Assembly &amp; 1:1 ChArUco Calibration Target</h2>
+    <h2>2. 2020 Extrusion Hardware Variation (<code>turntable_v2</code> Printed Parts)</h2>
+    <p class="dl-lead">
+      Rigid 20×20 mm T-slot aluminum framing + <code>6031K16</code> slew bearing + <code>6627T91</code> NEMA 17 direct-drive variation. Also reuses 5× <code>wyze_v2_cradle.stl</code> and 5× <code>m12_focus_ring.stl</code> from Section 1.
+    </p>
+    <div class="dl-grid">
+      <div v-for="p in extrusionParts" :key="p.stlFile" class="dl-card dl-card-hw">
+        <div>
+          <div class="dl-top">
+            <code>{{ p.stlFile }}</code>
+            <span class="dl-badge">Qty {{ p.qty }}</span>
+          </div>
+          <h3>{{ p.title }}</h3>
+          <ul class="dl-specs">
+            <li><strong>Bounding Box:</strong> {{ p.bbox }}</li>
+            <li><strong>Hardware:</strong> {{ p.inserts }}</li>
+            <li><strong>Orientation:</strong> {{ p.orientation }}</li>
+          </ul>
+        </div>
+        <div class="dl-actions">
+          <a :href="withBase(p.stlHref)" :download="p.stlFile" class="dl-btn">
+            Download STL
+          </a>
+          <a :href="withBase(p.stepHref)" :download="p.stepFile" class="dl-btn dl-btn-alt">
+            Download STEP
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Full Assemblies &amp; 1:1 ChArUco Calibration Target</h2>
     <div class="dl-grid">
       <div v-for="item in assemblyAndCalibration" :key="item.file" class="dl-card">
         <div>
@@ -196,6 +307,10 @@ const assemblyAndCalibration = [
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.dl-card-hw {
+  border-color: rgba(249, 115, 22, 0.35);
 }
 
 .dl-top {

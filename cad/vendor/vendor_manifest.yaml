@@ -1,53 +1,410 @@
-# WyzeScan Vendor CAD Manifest — Phase 1 (Browser Download Queue)
+# WyzeScan Vendor CAD Manifest — Phase 1
 # Status column: pending | downloaded | audited
-# All files land in cad/vendor/<part_id>.step unless noted.
+#
+# ACQUISITION NOTE (2026-11-05): the planned MCP-browser route for exact McMaster
+# and GrabCAD downloads was unavailable (the `playwright-invisible` MCP server
+# returns HTTP 404 on every tool call — the gateway does not persist the
+# `Mcp-Session-Id` the server issues — and no desktop browser was connected).
+# Tier B/C models below were therefore sourced from the hosted step.parts
+# catalogue: manufacturer/standard STEP geometry for the same purchased parts,
+# downloaded with SHA-256 verification by `fetch_vendor_step.py`.
+# Per-file hashes, byte sizes and asset URLs live in `vendor_sources.json`.
+#
+# UPDATE (2026-11-06): the invisible Playwright MCP is fixed and authenticated
+# with the account session, so search/browse works. Exact McMaster catalogue
+# geometry was pulled directly from mcmaster.com for the two critical mechanical
+# parts — the 4" turntable bearing (6031K16) and the NEMA 17 motor (6627T91).
+# See the `mcmaster_exact` section below. The step.parts stand-ins remain only
+# for components whose exact McMaster part number is still unresolved.
+#
+# UPDATE (2026-11-06b): the design-target heat-set insert is the user-supplied
+# HANGLIFE 5.0 x 4.0 mm brass knurled insert (Amazon B0CS6VZYL8), not the
+# McMaster 94180A331. `lib/hardware.py` was updated to a 4.6 mm bore with a
+# 5.2 mm x 0.8 mm lead-in and ~4.4 mm depth. The McMaster 94180A331 remains as a
+# tapered alternative; it needs a different hole profile and is NOT a drop-in
+# substitute on the same printed holes.
 
-mcmaster:
-  - id: turntable_bearing
+source:
+  origin: https://api.step.parts
+  index: vendor_sources.json
+  script: fetch_vendor_step.py
+  acquired: 2026-11-05
+
+mcmaster_exact:   # Real mcmaster.com STEP, downloaded via logged-in browser (playwright-invisible)
+  - id: turntable_bearing_exact
     part_no: "6031K16"
-    desc: Sleve Bearing 4" OD x 1/4" x 1-1/2" (or 6031K17 6" OD)
-    url: https://www.mcmaster.com/6031K16/
-    status: pending
-  - id: stepper_motor
-    part_no: "6627T99"   # representative NEMA 17; confirm exact spec (1.5 A/phase) on page
-    desc: High-Torque Stepper Motor NEMA 17
-    url: https://www.mcmaster.com/screw-socket-products/steps/  # browse to exact page
-    status: pending
-  - id: extrusion_2020
-    part_no: "47065T…"   # 2020 aluminum extrusion, stock length TBD
-    desc: 2020 T-Slotted Extrusion
-    status: pending
-  - id: psu
-    part_no: TBD
-    desc: 24V DC 2.5A-5A Switching Supply (desktop brick or panel-mount)
-    status: pending
-  - id: fasteners_m3_m5
-    part_no: TBD
-    desc: M3/M5 screws + drop-in T-nuts
-    status: pending
+    desc: Unlubricated Turntable, 3" Square, 200 lb. Capacity, Galvanized Steel
+    model: 4" OD turntable bearing (bearing saddle + platter seating)
+    qty: 1
+    file: mcmaster_6031K16_turntable.step
+    bytes: 269976
+    sha256: 8e297ac150eb6a82f5337c977cde71ae31909a555658859bb575ab83f4301f6b
+    audited_mm: "103.03 x 7.87 x 103.03"
+    status: downloaded
 
-grabcad:
-  - id: esp32_wroom_devkit
-    query: "ESP32 DevKit V1"
-    status: pending
-  - id: pi_pico_w
-    query: "Raspberry Pi Pico W"
-    status: pending
-  - id: a4988_carrier
-    query: "A4988 StepStick"
-    status: pending
-  - id: lm2596_buck
-    query: "LM2596 module"
-    status: pending
-  - id: wyze_cam_v2
-    query: "Wyze Cam v2"
-    status: pending
-  - id: wyze_cam_pan_v1
-    query: "Wyze Cam Pan"
-    status: pending
-  - id: nema17_alt
-    query: "17HS4401 NEMA 17"
-    status: pending
+  - id: stepper_motor_exact
+    part_no: "6627T91"
+    desc: Stepper Motor, Square Body, NEMA 17, 84 in.-oz. max holding torque
+    spec: "1.8 deg, 1.05 A/phase, 5 mm shaft, single shaft (fits BOM <=1.5 A/phase)"
+    qty: 1
+    file: mcmaster_6627T91_nema17.step
+    bytes: 3399401
+    sha256: 7e20c8399c8770c7890caf6bddddb41ca2b93d4c84ce466e6d63423806b5e353
+    audited_mm: "42.40 x 43.16 x 74.04"
+    note: "Selected as the best <1.5 A/phase single-shaft NEMA 17 in the catalogue; confirm against the physical motor."
+    status: downloaded
+
+  - id: shaft_collar_5mm_exact
+    part_no: "9506T2"
+    desc: Aluminum Clamping Shaft Collar for 5 mm Diameter Shaft, 16 mm OD, 9 mm Wide (with M2.5 cap screw)
+    qty: 1
+    file: mcmaster_9506T2_shaft_collar_5mm.step
+    bytes: 3700263
+    sha256: 3e9b5d94216b6edd593eb9a145bfdeacae70581eb9351e22adc2c04e49e3c77b
+    audited_mm: "18.88 x 16.00 x 9.00"
+    status: downloaded
+
+mcmaster_framing:   # Real mcmaster.com STEP for Option C (Direct-Bolted 2020 Arch without pivots), Option B (Printed Arc), & Option A (Pivot Arch)
+  - id: rail_20mm_1ft
+    part_no: "5537T228"
+    desc: T-Slotted Framing, Single Four-Slot Rail, Black, 20 mm Square, Solid, 1' long (304.8 mm)
+    qty: 2
+    file: mcmaster_5537T228_rail_20mm_1ft.step
+    bytes: 221684
+    sha256: 4a6b7aec5e97a6a84ea14c48c8ddce4810ad37df660337e7c9fbed38867e67e1
+    note: "Option C & A: 1x Front Crossbar (X=-34.8) + 1x Center Base Spine (Y=0.0) [Option B uses qty=3]"
+    status: downloaded
+  - id: rail_20mm_0p5ft
+    part_no: "5537T011"
+    desc: T-Slotted Framing, Single Four-Slot Rail, Black, 20 mm Square, Solid, 6" long (152.4 mm)
+    qty: 4
+    file: mcmaster_5537T011_rail_20mm_0p5ft.step
+    bytes: 221686
+    sha256: 4a76b7a910cdafabc1bbe4a88aa4a55474834c0eaf53cf668683f63d59210c0b
+    note: "Option C: 1x Rear Arch Crossbar (X=245.0, Z=30.0) + 3x 6-in Camera Arch Segments (0 deg, 40 deg, 78 deg in Y=-50.05 plane joined by printed arch_knuckle gussets)"
+    status: downloaded
+  - id: locking_pivot_20mm
+    part_no: "5537T82"
+    desc: T-Slotted Framing, Locking L-Handle Pivot for 20 mm High Single Rail, Silver
+    qty: 0
+    file: mcmaster_5537T82_locking_pivot_20mm.step
+    bytes: 1768481
+    sha256: 9c9a58dd032bca845b8d85ef8b18e6e44c3ebd4c60cc4887876b551ed48ddd71
+    note: "Eliminated in Option C (replaced by 3x 8g printed arch_knuckle gussets; saved for Option A in turntable_v2_3seg.py)"
+    status: downloaded
+  - id: rotation_pivot_20mm
+    part_no: "3136N53"
+    desc: 360 Degree Rotation Pivot for 20 mm High Single Rail (with M5 mounting hardware)
+    qty: 0
+    file: mcmaster_3136N53_rotation_pivot.step
+    bytes: 990800
+    sha256: 12cab574ae4ea9647c5444c1e637133a81c2f9661540f65e114f46aae41f3da2
+    note: "Eliminated in Option C (wyze_v2_cradle bolts directly to +Y T-slot of 2020 arch at Y=-40.05mm via M3 T-nuts; saved for Option A)"
+    status: downloaded
+  - id: cable_holder_20mm
+    part_no: "5537T851"
+    desc: Snap-Close Cable Holder with Two Openings for 20 mm T-Slotted Framing Rail, Black
+    qty: 3
+    file: mcmaster_5537T851_cable_holder_20mm.step
+    bytes: 341482
+    sha256: e6206df59327837bac06987845572d417eccc3cab1dba6c412b4501750f01283
+    note: "Option C: 3x on rear (+X) T-slot of all 3 2020 arch segments to route 5V USB camera harness to electronics_bay"
+    status: downloaded
+  - id: inline_pivot_20mm_ref
+    part_no: "5537T219"
+    desc: Inline/Perpendicular Pivot for 20 mm High Single Rail (retained as alternative non-handle hinge reference)
+    qty: 0
+    file: mcmaster_5537T219_inline_pivot_20mm.step
+    bytes: 600471
+    sha256: ae1c185556b78a0fc24e93ca70b9ae273776ea172540e3e6bfb43ce11ccee0e4
+    status: downloaded
+  - id: tee_bracket_20mm
+    part_no: "5537T282"
+    desc: Black Tee Surface Bracket for 20 mm T-Slotted Framing Rail (with mounting hardware)
+    qty: 1
+    file: mcmaster_5537T282_tee_bracket_20mm.step
+    bytes: 4666871
+    sha256: 627cfa3e93608681585483a48dbfdf762dcfe6e97322f3bbe4e0a5747fa95192
+    status: downloaded
+  - id: gusset_bracket_20mm
+    part_no: "5537T498"
+    desc: Black Gusset Corner Bracket for 20 mm rail, 51/64" long (with mounting hardware)
+    qty: 3
+    file: mcmaster_5537T498_gusset_bracket.step
+    bytes: 2176239
+    sha256: 924eaa3b3c26341ac114a4c38078ae53b35d2d97e23d34daeba951c79c2a9329
+    status: downloaded
+  - id: end_cap_20mm
+    part_no: "5537T14"
+    desc: End Cap for 20 mm high single rail, black
+    qty: 6
+    file: mcmaster_5537T14_end_cap.step
+    bytes: 137461
+    sha256: 9f04589eb2c728912e5f21377bd925f941cfceec0a4a13684a47f8905eff111d
+    note: "Option C: 6x exposed rail ends (Crossbar +/-Y, Spine +X, Rear Crossbar +/-Y, Arch Seg 3 top)"
+    status: downloaded
+  - id: tnut_m5_20mm_exact
+    part_no: "5278N44"
+    desc: Self-Aligning Drop-In T-Nut for 20 mm T-Slotted Framing, M5 Thread
+    qty: 16
+    file: mcmaster_5278N44_tnut_m5_20mm.step
+    bytes: 510137
+    sha256: a19dbcd56322195a2bf10f681f6948d0081bc04237ca666590d3389521f98f20
+    note: "Option C: 4x turntable_base + 2x electronics_bay + 10x arch_knuckle gussets (2 base + 4 lower + 4 upper)"
+    status: downloaded
+  - id: tnut_m3_20mm_exact
+    part_no: "5278N42"
+    desc: Self-Aligning Drop-In T-Nut for 20 mm T-Slotted Framing, M3 Thread
+    qty: 5
+    file: mcmaster_5278N42_tnut_m3_20mm.step
+    bytes: 432852
+    sha256: 2e5b13f01ed0cf9ae6799c588cfd7ea0df3bcf4ef1ed4ae6d95afe3ecdbcaa34
+    note: "Option C: 5x M3 T-nuts in +Y T-slot of 2020 arch segments mounting the 5x wyze_v2_cradle camera stations directly"
+    status: downloaded
+  - id: shcs_m5x12_exact
+    part_no: "91292A125"
+    desc: 18-8 Stainless Steel Socket Head Cap Screw, M5 x 0.8 mm Thread, 12 mm Long
+    qty: 16
+    file: mcmaster_91292A125_shcs_m5x12.step
+    bytes: 533106
+    sha256: 1cc6a29d1cc96d476bb02e6cedbc9a6aa011ed88a0a5b99d9523bfe46f7533e4
+    note: "4x turntable_base + 2x electronics_bay + 10x arch_knuckle gussets"
+    status: downloaded
+  - id: washer_m5_exact
+    part_no: "93475A240"
+    desc: 18-8 Stainless Steel Flat Washer for M5 Screw Size, 5.3 mm ID, 10 mm OD
+    qty: 16
+    file: mcmaster_93475A240_washer_m5.step
+    bytes: 33129
+    sha256: d35cb4ffc832351ede3db5d8e1850d669960380ddf5eb708aa5574cbd23d31f9
+    note: "4x turntable_base + 2x electronics_bay + 10x arch_knuckle gussets"
+    status: downloaded
+  - id: shcs_m3x8_exact
+    part_no: "91292A112"
+    desc: 18-8 Stainless Steel Socket Head Cap Screw, M3 x 0.5 mm Thread, 8 mm Long
+    qty: 12
+    file: mcmaster_91292A112_shcs_m3x8.step
+    bytes: 478193
+    sha256: 120b671fb2e84ff06773cda5c8d99c8c94670eef50853120a23bf1b59075ccf3
+    note: "4x bearing outer plate + 4x NEMA 17 motor face mount + 2x Mean Well RD-50B side mount + 2x MCU/driver standoffs in electronics_bay"
+    status: downloaded
+  - id: shcs_m3x12_exact
+    part_no: "91292A114"
+    desc: 18-8 Stainless Steel Socket Head Cap Screw, M3 x 0.5 mm Thread, 12 mm Long
+    qty: 15
+    file: mcmaster_91292A114_shcs_m3x12.step
+    bytes: 674776
+    sha256: 7e9cd3a6406a47c88432cb339813f09d7f86f9fab2baad8279ff23862dbde164
+    note: "5x wyze_v2_cradle ears to M3 T-nuts in 2020 arch + 4x platter_v2 to bearing inner plate + 5x cradle thumbscrews + 1x platter hub clamp"
+    status: downloaded
+  - id: shcs_m3x16_exact
+    part_no: "91292A115"
+    desc: 18-8 Stainless Steel Socket Head Cap Screw, M3 x 0.5 mm Thread, 16 mm Long (saved for Option B printed arc)
+    qty: 0
+    file: mcmaster_91292A115_shcs_m3x16.step
+    bytes: 871362
+    sha256: fc72f3d763e385629f6ff6758d97ccaf91f3e83a70c25d95eed52d65d451d15e
+    status: superseded
+  - id: washer_m3_exact
+    part_no: "93475A210"
+    desc: 18-8 Stainless Steel Flat Washer for M3 Screw Size, 3.2 mm ID, 7 mm OD
+    qty: 4
+    file: mcmaster_93475A210_washer_m3.step
+    bytes: 33149
+    sha256: ff10ebc7b8ac359e7698e2c8301ed8c82cf0b1428458cc8eba9a619941281cbc
+    status: downloaded
+  - id: hex_nut_m3_exact
+    part_no: "91828A211"
+    desc: 18-8 Stainless Steel Hex Nut, M3 x 0.5 mm Thread
+    qty: 1
+    file: mcmaster_91828A211_hex_nut_m3.step
+    bytes: 245209
+    sha256: 08df99ae2193c8501029d2bf6b9c1512ebd2359e729c1683c081051a3d7687ff
+    status: downloaded
+  - id: rail_20mm_1p5ft
+    part_no: "5537T012"
+    desc: T-Slotted Framing, Single Four-Slot Rail, Black, 20 mm Square, Solid, 1-1/2' long (retained for reference)
+    qty: 0
+    file: mcmaster_5537T012_rail_20mm_1p5ft.step
+    bytes: 221697
+    sha256: 4b3368b72cb1d18215eb467a50cb190b803619e0b7f30b25ce0a8299ebde5d38
+    status: superseded
+  - id: heatset_insert_m3_exact
+    part_no: "94180A331"
+    desc: Brass Tapered Heat-Set Threaded Insert for plastic, M3 x 0.5 mm, 3.8 mm installed length
+    qty: 1   # pack of 100
+    file: mcmaster_94180A331_heatset_insert_m3.step
+    bytes: 2162449
+    sha256: 7fcf65114485b24a96452908a71de9c07d72fca9545556d5515103ab0161baa1
+    audited_mm: "5.56 x 5.56 x 3.8 (flange OD x flange OD x installed length; body ~4.7 mm OD)"
+    note: "ALTERNATIVE — tapered flanged insert, not the current design target. McMaster lists a 5.05 mm max hole with an 8° hole taper and 4.57 mm minimum material thickness. The straight 5.0 mm HANGLIFE insert below needs a 4.6 mm straight bore; the two are not interchangeable on the same printed holes."
+    status: downloaded
+
+user_supplied:   # Parts the user already owns; no vendor STEP available
+  - id: heatset_insert_m3_hanglife_5x4
+    source: "Amazon B0CS6VZYL8"
+    desc: "HANGLIFE Heat-Set Threaded Inserts, M3 x D5 x L4 brass knurled nuts (100 pcs)"
+    spec: "5.0 mm OD, 4.0 mm installed length, M3 internal thread, knurled, brass"
+    qty: 100
+    cad: "No STEP; modeled parametrically in cad/src/lib/hardware.py"
+    design_target: true
+    hole_profile: "Ø4.6 mm bore, Ø5.2 mm x 0.8 mm lead-in, ~4.4 mm depth"
+    note: "This is the current design target. Printed parts must use the 4.6 mm bore profile; the previous 4.0 mm bore does not fit this insert."
+
+mcmaster_equivalents:   # Tier B — step.parts stand-ins, downloaded
+  - id: stepper_motor
+    step_parts_id: stepper_motor_nema17_l0040_single_shaft
+    mcmaster: "6627T91"
+    desc: "SUPERSEDED — use mcmaster_exact: mcmaster_6627T91_nema17.step. This 40 mm-body stand-in is retained as a generic reference."
+    file: stepper_motor_nema17_l0040_single_shaft.step
+    status: superseded
+
+  - id: nema17_l_bracket
+    step_parts_id: nema17_l_bracket
+    desc: NEMA 17 L-bracket (reference for stepper_bracket.py)
+    file: nema17_l_bracket.step
+    status: downloaded
+
+  - id: nema17_face_mount
+    step_parts_id: nema17_face_mount_plate
+    desc: NEMA 17 face-mount plate
+    file: nema17_face_mount_plate.step
+    status: downloaded
+
+  - id: turntable_bearing
+    step_parts_id: bearing_608zz
+    mcmaster: "6031K16"
+    desc: "SUPERSEDED — use mcmaster_exact: mcmaster_6031K16_turntable.step. This 608ZZ stand-in is retained only as a small-bearing reference."
+    file: bearing_608zz.step
+    status: superseded
+
+  - id: gt2_pulley
+    step_parts_id: gt2_pulley_20t_bore5_w9
+    desc: 20T GT2 pulley, 5 mm bore, 9 mm belt
+    file: gt2_pulley_20t_bore5_w9.step
+    status: downloaded
+
+  - id: gt2_idler
+    step_parts_id: gt2_smooth_idler_bore5_w6
+    desc: Smooth GT2 idler, 5 mm bore
+    file: gt2_smooth_idler_bore5_w6.step
+    status: downloaded
+
+  - id: extrusion_2020_profile
+    step_parts_id: profile_2020_b_slot6_a
+    mcmaster: "47065T-class (exact p/n unresolved)"
+    desc: 2020 T-slot extrusion, B-type slot 6
+    file: profile_2020_b_slot6_a.step
+    status: downloaded
+
+  - id: extrusion_2020_l200
+    step_parts_id: profile_2020_b_slot6_a_l200
+    desc: 2020 extrusion, 200 mm
+    file: profile_2020_b_slot6_a_l200.step
+    status: downloaded
+
+  - id: extrusion_2020_l300
+    step_parts_id: profile_2020_b_slot6_a_l300
+    desc: 2020 extrusion, 300 mm
+    file: profile_2020_b_slot6_a_l300.step
+    status: downloaded
+
+  - id: tnut_m5_slot6
+    step_parts_id: extrusion_slot6_drop_in_tnut_m5_simple
+    desc: M5 drop-in T-nut, slot 6
+    file: extrusion_slot6_drop_in_tnut_m5_simple.step
+    status: downloaded
+
+  - id: tnut_m3_slot6
+    step_parts_id: extrusion_slot6_drop_in_tnut_m3_simple
+    desc: M3 drop-in T-nut, slot 6
+    file: extrusion_slot6_drop_in_tnut_m3_simple.step
+    status: downloaded
+
+  - id: shcs_m3x8
+    step_parts_id: iso4762_socket_head_cap_screw_m3x8
+    desc: M3 x 8 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x8.step
+    status: downloaded
+  - id: shcs_m3x10
+    step_parts_id: iso4762_socket_head_cap_screw_m3x10
+    desc: M3 x 10 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x10.step
+    status: downloaded
+  - id: shcs_m3x12
+    step_parts_id: iso4762_socket_head_cap_screw_m3x12
+    desc: M3 x 12 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x12.step
+    status: downloaded
+  - id: shcs_m3x16
+    step_parts_id: iso4762_socket_head_cap_screw_m3x16
+    desc: M3 x 16 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x16.step
+    status: downloaded
+  - id: shcs_m3x20
+    step_parts_id: iso4762_socket_head_cap_screw_m3x20
+    desc: M3 x 20 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x20.step
+    status: downloaded
+  - id: shcs_m3x25
+    step_parts_id: iso4762_socket_head_cap_screw_m3x25
+    desc: M3 x 25 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m3x25.step
+    status: downloaded
+  - id: shcs_m5x12
+    step_parts_id: iso4762_socket_head_cap_screw_m5x12
+    desc: M5 x 12 socket head cap screw, ISO 4762
+    file: iso4762_socket_head_cap_screw_m5x12.step
+    status: downloaded
+
+  - id: heatset_m3_short
+    step_parts_id: heat_set_insert_m3_short_generic_simple
+    desc: "M3 heat-set insert, short (generic; audit against the Voron/CNC-Kitchen Ø4.0x6 mm insert used by hardware.py before trusting)"
+    file: heat_set_insert_m3_short_generic_simple.step
+    status: downloaded
+  - id: heatset_m3_long
+    step_parts_id: heat_set_insert_m3_long_generic_simple
+    desc: M3 heat-set insert, long (generic — audit as above)
+    file: heat_set_insert_m3_long_generic_simple.step
+    status: downloaded
+
+  - id: washer_m3
+    step_parts_id: din125_flat_washer_m3
+    desc: M3 flat washer, DIN 125
+    file: din125_flat_washer_m3.step
+    status: downloaded
+
+electronics:   # Tier C — step.parts stand-ins, downloaded
+  - id: raspberry_pi_pico_w
+    step_parts_id: raspberry_pi_pico_w
+    desc: Raspberry Pi Pico W (headers not modelled)
+    file: raspberry_pi_pico_w.step
+    status: downloaded
+
+  - id: esp32_wroom_32
+    step_parts_id: esp32_wroom_32
+    desc: "ESP32-WROOM-32 MODULE (not the WROOM DevKit board footprint the tray must accept — module only)"
+    file: esp32_wroom_32.step
+    status: downloaded
+
+# Components searched for but NOT present as usable CAD in step.parts.
+# Fallbacks: model an envelope in build123d, or resolve later via a browser route.
+unresolved:
+  - component: A4988 stepper driver carrier
+    reason: catalogue has no A4988 / StepStick / Pololu carrier
+    fallback: model standard 15.5 x 20.3 mm carrier + header envelope
+  - component: LM2596 buck module
+    reason: catalogue has device-level DC-DC converters only, not the LM2596 breakout
+    fallback: model 43 x 21 x 14 mm envelope
+  - component: 24 V DC PSU (brick or panel-mount)
+    reason: no matching supply; catalogue ACDC family is PCB converters
+    fallback: model brick envelope / tray saddle to chosen supply dims
+  - component: ESP32-WROOM DevKit board
+    reason: only the bare ESP32-WROOM-32 module is available, not the dev board
+    fallback: model 25.4 x 54.3 mm dev board footprint with 2x19 headers
+  - component: Wyze Cam v2 (bare cube) and Wyze Cam Pan v1
+    reason: no Wyze models in catalogue
+    fallback: keep existing reference boxes; optionally GrabCAD later
 
 # BOM-only items (no CAD, listed here for completeness)
 bom_only:

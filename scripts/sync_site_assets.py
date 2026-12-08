@@ -10,8 +10,8 @@ DOCS_DIR = REPO_ROOT / "docs"
 PUBLIC_DIR = DOCS_DIR / "public"
 
 
-def copy_tree_clean(src_dir: Path, dst_dir: Path, pattern: str = "*") -> int:
-    if dst_dir.exists():
+def copy_tree_clean(src_dir: Path, dst_dir: Path, pattern: str = "*", clean: bool = True) -> int:
+    if clean and dst_dir.exists():
         shutil.rmtree(dst_dir)
     dst_dir.mkdir(parents=True, exist_ok=True)
     if not src_dir.exists():
@@ -35,7 +35,8 @@ def sync_public_assets() -> None:
     n_step = copy_tree_clean(REPO_ROOT / "cad" / "STEP", PUBLIC_DIR / "downloads" / "step", "*.step")
     n_glb = copy_tree_clean(REPO_ROOT / "cad" / "GLB", PUBLIC_DIR / "downloads" / "glb", "*.glb")
     n_cal = copy_tree_clean(REPO_ROOT / "calibration", PUBLIC_DIR / "downloads" / "calibration", "*.svg")
-    n_renders = copy_tree_clean(REPO_ROOT / "assets" / "renders", PUBLIC_DIR / "renders", "*.png")
+    n_renders = copy_tree_clean(REPO_ROOT / "assets" / "renders", PUBLIC_DIR / "renders", "*.png", clean=True)
+    n_renders += copy_tree_clean(REPO_ROOT / "cad" / "renders", PUBLIC_DIR / "renders", "*.png", clean=False)
 
     print(
         f"Synced VitePress assets: {n_stl} STLs, {n_step} STEPs, "

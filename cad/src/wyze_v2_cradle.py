@@ -42,7 +42,12 @@ def build_wyze_v2_cradle() -> bd.Shape:
         12.0, 26.0, 24.0
     )
 
-    body = outer_box + arc_ear
+    # Local boss on the +X wall so the 4.0 mm heat-set insert seats fully (wall alone is 3.8 mm)
+    thumb_boss = bd.Pos(CRADLE_OUTER_W / 2.0 + 1.0, 0.0, CRADLE_HEIGHT / 2.0 + 2.0) * bd.Box(
+        2.0, 12.0, 12.0
+    )
+
+    body = outer_box + arc_ear + thumb_boss
 
     # Main 50.4 x 50.4mm pocket for the bare Wyze Cam v2 cube from Z=FLOOR_THICK to Z=CRADLE_HEIGHT+1
     cam_pocket = bd.Pos(0.0, 0.0, FLOOR_THICK) * rounded_rect_prism(
@@ -59,16 +64,12 @@ def build_wyze_v2_cradle() -> bd.Shape:
         32.0, 12.0, 22.0
     )
 
-    # +X wall M3 heat-set insert for nylon-tip retention thumbscrew (lightly snugs camera cube)
+    # +X boss M3 heat-set insert for nylon-tip retention thumbscrew (lightly snugs camera cube)
+    # Blind 4.4 mm hole leaves a thin plastic pad between screw tip and camera.
     thumb_insert = (
-        bd.Pos(CRADLE_OUTER_W / 2.0, 0.0, CRADLE_HEIGHT / 2.0 + 2.0)
+        bd.Pos(CRADLE_OUTER_W / 2.0 + 2.0, 0.0, CRADLE_HEIGHT / 2.0 + 2.0)
         * bd.Rot(0, 90, 0)
-        * m3_heatset_cutter(depth=3.6)
-    )
-    thumb_thru = (
-        bd.Pos(CRADLE_OUTER_W / 2.0 - 2.0, 0.0, CRADLE_HEIGHT / 2.0 + 2.0)
-        * bd.Rot(0, 90, 0)
-        * bd.Cylinder(radius=1.7, height=6.0)
+        * m3_heatset_cutter(depth=4.4)
     )
 
     # Arc mounting ear holes (matches the 14mm spacing `dy_local in (-7.0, 7.0)` on `arc_lower` / `arc_upper`)
@@ -85,7 +86,7 @@ def build_wyze_v2_cradle() -> bd.Shape:
     ear_inserts = bd.Compound(
         children=[
             bd.Pos(-CRADLE_OUTER_W / 2.0 - 5.0, dy, CRADLE_HEIGHT / 2.0 + 12.0)
-            * m3_heatset_cutter(depth=6.0)
+            * m3_heatset_cutter(depth=4.4)
             for dy in (-7.0, 7.0)
         ]
     )
@@ -96,7 +97,6 @@ def build_wyze_v2_cradle() -> bd.Shape:
         - rear_usb_window
         - sd_access_window
         - thumb_insert
-        - thumb_thru
         - ear_holes
         - ear_inserts
     )

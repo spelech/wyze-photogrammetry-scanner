@@ -65,7 +65,7 @@ def build_radial_arm() -> bd.Shape:
         children=[
             bd.Pos(lx, ARM_WIDTH_Y / 2.0, lz)
             * bd.Rot(90, 0, 0)
-            * m3_heatset_cutter(depth=7.0)
+            * m3_heatset_cutter(depth=4.4)
             for lx in (172.5, 184.5)
             for lz in (40.0, 49.0)
         ]
@@ -83,7 +83,7 @@ def build_radial_arm() -> bd.Shape:
     # Extra vertical M3 heat-set inserts along the arm at R=200mm (local X=152) for macro mode
     macro_inserts = bd.Compound(
         children=[
-            bd.Pos(lx, ly, ARM_HEIGHT_Z) * m3_heatset_cutter(depth=8.0)
+            bd.Pos(lx, ly, ARM_HEIGHT_Z) * m3_heatset_cutter(depth=4.4)
             for lx in (144.0, 160.0)
             for ly in (-16.0, 16.0)
         ]

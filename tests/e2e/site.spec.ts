@@ -33,10 +33,21 @@ test.describe('VitePress Showcase E2E & Layout Stability Audit', () => {
     }
   })
 
-  test('Downloads catalog exposes all 7 STLs, 8 STEPs, GLB, and ChArUco SVG', async ({ page }) => {
+  test('BOM McMaster quick-order widget switches modes cleanly', async ({ page }) => {
+    await page.goto('/bom', { waitUntil: 'networkidle' })
+    await expect(page.locator('.qo-pre')).toContainText('6031K16 1')
+    await expect(page.locator('.qo-pre')).toContainText('91292A125 16')
+    await page.getByRole('button', { name: /1-Pack Fastener Mode/i }).click()
+    await expect(page.locator('.qo-pre')).toContainText('91292A125 1')
+    await expect(page.locator('.qo-pre')).toContainText('5537T228 2')
+  })
+
+  test('Downloads catalog exposes all 12 STLs, 16 STEPs, GLB, and ChArUco SVG', async ({ page }) => {
     await page.goto('/downloads', { waitUntil: 'networkidle' })
-    await expect(page.locator('a[download$=".stl"]')).toHaveCount(7)
-    await expect(page.locator('a[download$=".step"]')).toHaveCount(8)
+    await expect(page.locator('a[download$=".stl"]')).toHaveCount(12)
+    await expect(page.locator('a[download$=".step"]')).toHaveCount(16)
+    await expect(page.locator('a[download="turntable_v2.step"]')).toBeVisible()
+    await expect(page.locator('a[download="turntable_base.stl"]')).toBeVisible()
     await expect(page.locator('a[download="wyze_scanner_assembly.glb"]')).toBeVisible()
     await expect(page.locator('a[download="charuco_platter_160mm.svg"]')).toBeVisible()
   })

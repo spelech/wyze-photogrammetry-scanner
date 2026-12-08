@@ -59,7 +59,7 @@ def build_pan_dock_base() -> bd.Shape:
     side_insert_pos_y = (
         bd.Pos(0.0, DOCK_OUTER_Y / 2.0, DOCK_FLOOR_H + 8.5)
         * bd.Rot(90, 0, 0)
-        * m3_heatset_cutter(depth=7.0)
+        * m3_heatset_cutter(depth=4.4)
     )
     side_thru_pos_y = (
         bd.Pos(0.0, DOCK_OUTER_Y / 4.0, DOCK_FLOOR_H + 8.5)
@@ -69,7 +69,7 @@ def build_pan_dock_base() -> bd.Shape:
     side_insert_neg_y = (
         bd.Pos(0.0, -DOCK_OUTER_Y / 2.0, DOCK_FLOOR_H + 8.5)
         * bd.Rot(-90, 0, 0)
-        * m3_heatset_cutter(depth=7.0)
+        * m3_heatset_cutter(depth=4.4)
     )
     side_thru_neg_y = (
         bd.Pos(0.0, -DOCK_OUTER_Y / 4.0, DOCK_FLOOR_H + 8.5)
@@ -83,7 +83,7 @@ def build_pan_dock_base() -> bd.Shape:
     # 4x Vertical M3 heat-set inserts inside the front radial boss floor/rails for bolting Radial Arm
     arm_inserts = bd.Compound(
         children=[
-            bd.Pos(dx, dy, ARM_TONGUE_H) * m3_heatset_cutter(depth=8.0)
+            bd.Pos(dx, dy, ARM_TONGUE_H) * m3_heatset_cutter(depth=4.4)
             for dx in (44.0, 64.0)
             for dy in (-18.0, 18.0)
         ]

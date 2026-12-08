@@ -9,13 +9,26 @@ PRUSA_MK35S_MAX_X = 250.0
 PRUSA_MK35S_MAX_Y = 210.0
 PRUSA_MK35S_MAX_Z = 210.0
 
-# Fastener & CNC-Kitchen / Voron M3 Brass Heat-Set Insert Constants (mm)
+# Fastener & M3 Brass Heat-Set Insert Constants (mm)
+#
+# Target insert: HANGLIFE "M3 x D5 x L4" brass knurled heat-set insert
+# (Amazon B0CS6VZYL8) — 5.0 mm OD, 4.0 mm installed length, M3 internal thread.
+# Hole sizing follows the common Voron 5.0 mm-OD insert practice: a 4.6 mm
+# interference bore with a 5.2 mm lead-in counterbore.
+#
+# Alternative: McMaster 94180A331 is a *tapered* flanged insert (≈4.7 mm body,
+# 5.56 mm flange, 3.8 mm installed length; McMaster lists a 5.05 mm max hole and
+# 8° hole taper). It is NOT interchangeable with the straight 5.0 mm insert on
+# the same printed holes — if you switch to it, use a tapered 5.05 mm hole and a
+# 5.6 mm flange counterbore instead.
 M3_CLEARANCE_D = 3.4
 M3_HEAD_CBORE_D = 6.2
-M3_INSERT_BORE_D = 4.0
-M3_INSERT_LEAD_D = 4.6
-M3_INSERT_LEAD_H = 1.0
-M3_INSERT_DEPTH = 6.0
+M3_INSERT_OD = 5.0
+M3_INSERT_LENGTH = 4.0
+M3_INSERT_BORE_D = 4.6      # interference bore for a 5.0 mm OD knurled insert
+M3_INSERT_LEAD_D = 5.2      # clearance counterbore to guide the 5.0 mm insert
+M3_INSERT_LEAD_H = 0.8
+M3_INSERT_DEPTH = 4.4       # ~insert length + 0.4 mm melt reservoir
 
 # Wyze Cam Pan v1 Reference Geometry (mm)
 # Stationary lower base below the horizontal pan split line (Z=0..18mm)
@@ -58,7 +71,8 @@ def rounded_rect_prism(width: float, depth: float, height: float, corner_r: floa
 def m3_heatset_cutter(depth: float = M3_INSERT_DEPTH) -> bd.Shape:
     """Create a cutter for an M3 brass heat-set insert extending from Z=0 to Z=-depth.
 
-    Top entrance sits at Z=0 with a Ø4.6mm x 1.0mm lead-in counterbore and a Ø4.0mm main bore.
+    Top entrance sits at Z=0 with a Ø5.2mm x 0.8mm lead-in counterbore and a Ø4.6mm main bore,
+    sized for the 5.0 mm OD x 4.0 mm long HANGLIFE M3 knurled insert (Amazon B0CS6VZYL8).
     """
     main_bore = bd.Pos(0, 0, -depth / 2.0) * bd.Cylinder(
         radius=M3_INSERT_BORE_D / 2.0,

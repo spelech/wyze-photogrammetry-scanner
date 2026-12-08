@@ -60,13 +60,13 @@ def build_arc_upper() -> bd.Shape:
                 bd.Pos(cx, cy, ARC_WIDTH_Z)
                 * bd.Rot(0, 0, rel_deg)
                 * bd.Pos(0.0, dy_local, 0.0)
-                * m3_heatset_cutter(depth=8.0)
+                * m3_heatset_cutter(depth=4.4)
             )
             thru = (
                 bd.Pos(cx, cy, ARC_WIDTH_Z / 2.0)
                 * bd.Rot(0, 0, rel_deg)
                 * bd.Pos(0.0, dy_local, 0.0)
-                * m3_clearance_cutter(ARC_WIDTH_Z, counterbore_depth=3.0)
+                * m3_clearance_cutter(ARC_WIDTH_Z)
             )
             station_inserts.append(ins)
             station_inserts.append(thru)
@@ -94,7 +94,7 @@ def build_arc_upper() -> bd.Shape:
         )
         windows.append(win)
 
-    # Lower lap-joint step at relative angle 2.0° (42° abs): remove lower half Z = 0..12
+    # Lower lap-joint step at relative angle 2.0° (32° abs): remove lower half Z = 0..12
     sp_rel = ARC_SPLIT_ANGLE - base_rot
     sp_rad = math.radians(sp_rel)
     sx = -ARC_RADIUS + ARC_RADIUS * math.cos(sp_rad)
@@ -102,7 +102,7 @@ def build_arc_upper() -> bd.Shape:
     lap_cut = (
         bd.Pos(sx, sy, ARC_WIDTH_Z * 0.25 - 0.5)
         * bd.Rot(0, 0, sp_rel)
-        * bd.Box(ARC_RADIAL_THICK + 10.0, 28.0, ARC_WIDTH_Z / 2.0 + 1.0)
+        * bd.Box(ARC_RADIAL_THICK + 12.0, 40.0, ARC_WIDTH_Z / 2.0 + 1.0)
     )
     lap_holes = bd.Compound(
         children=[

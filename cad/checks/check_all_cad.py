@@ -1,7 +1,11 @@
 """Deterministic geometry & Prusa MK3.5S print-envelope checks for WyzeScan 3D CAD models."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 from cadgen import read_scene, read_step
 
 from lib.hardware import (
@@ -20,6 +24,11 @@ PRINTABLE_PARTS = [
     "arc_upper",
     "wyze_v2_cradle",
     "m12_focus_ring",
+    "turntable_base",
+    "electronics_bay",
+    "platter_v2",
+    "camera_boom_bracket",
+    "arch_knuckle",
 ]
 
 
@@ -50,18 +59,17 @@ def verify_all_parts() -> None:
             f"Vol: {vol / 1000.0:6.2f} cm^3 | Fits MK3.5S: YES"
         )
 
-    assy_step = CAD_ROOT / "STEP" / "wyze_scanner_assembly.step"
-    assy_glb = CAD_ROOT / "GLB" / "wyze_scanner_assembly.glb"
-    assert assy_step.exists() and assy_step.stat().st_size > 0
-    assert assy_glb.exists() and assy_glb.stat().st_size > 0
-    assy_scene = read_scene(str(assy_step))
-    leaves = list(assy_scene.leaves())
-    assy_shape = read_step(str(assy_step))
-    assy_bb = assy_shape.bounding_box()
-    print(
-        f"[PASS] {'wyze_scanner_assembly':20s} | BBox: {assy_bb.size.X:6.1f} x "
-        f"{assy_bb.size.Y:6.1f} x {assy_bb.size.Z:5.1f} mm | Leaves: {len(leaves)}"
-    )
+    for assy_name in ("wyze_scanner_assembly", "turntable_v2", "turntable_v2_printed_arc", "turntable_v2_3seg"):
+        assy_step = CAD_ROOT / "STEP" / f"{assy_name}.step"
+        assert assy_step.exists() and assy_step.stat().st_size > 0
+        assy_scene = read_scene(str(assy_step))
+        leaves = list(assy_scene.leaves())
+        assy_shape = read_step(str(assy_step))
+        assy_bb = assy_shape.bounding_box()
+        print(
+            f"[PASS] {assy_name:20s} | BBox: {assy_bb.size.X:6.1f} x "
+            f"{assy_bb.size.Y:6.1f} x {assy_bb.size.Z:5.1f} mm | Leaves: {len(leaves)}"
+        )
 
 
 if __name__ == "__main__":

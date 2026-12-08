@@ -56,7 +56,17 @@ def build_turntable_platter() -> bd.Shape:
         ]
     )
 
-    body = disk + crown_outer + ribs + align_pins
+    # External bosses on the 4 flat crown faces so the 4.0 mm inserts have a solid floor
+    crown_bosses = bd.Compound(
+        children=[
+            bd.Rot(0, 0, angle)
+            * bd.Pos(CROWN_OUTER_W / 2.0 + 1.0, 0.0, 10.0)
+            * bd.Box(2.0, 12.0, 12.0)
+            for angle in (0.0, 90.0, 180.0, 270.0)
+        ]
+    )
+
+    body = disk + crown_outer + ribs + align_pins + crown_bosses
 
     # Inner pocket for Wyze Cam Pan rotating head (Z = -0.5 .. CAM_PAN_CROWN_ENGAGE_H)
     head_pocket = bd.Pos(0.0, 0.0, -0.5) * rounded_rect_prism(
@@ -67,9 +77,9 @@ def build_turntable_platter() -> bd.Shape:
     crown_inserts = bd.Compound(
         children=[
             bd.Rot(0, 0, angle)
-            * bd.Pos(CROWN_OUTER_W / 2.0, 0.0, 10.0)
+            * bd.Pos(CROWN_OUTER_W / 2.0 + 2.0, 0.0, 10.0)
             * bd.Rot(0, 90, 0)
-            * m3_heatset_cutter(depth=4.8)
+            * m3_heatset_cutter(depth=4.4)
             for angle in (0.0, 90.0, 180.0, 270.0)
         ]
     )

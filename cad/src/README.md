@@ -1,6 +1,8 @@
 # WyzeScan 3D Parametric CAD Catalog
 
-All models are authored in `build123d` (`cadgen==0.7.21`) and sized specifically for the **Prusa MK3.5S (`250 × 210 × 210 mm`)** build plate using standard **M3 screws and CNC-Kitchen / Voron M3 brass heat-set inserts** (`Ø4.0 mm` bore with `Ø4.6 mm × 1.0 mm` lead-in).
+All models are authored in `build123d` (`cadgen==0.7.21`) and sized specifically for the **Prusa MK3.5S (`250 × 210 × 210 mm`)** build plate using standard **M3 screws and 5.0 mm-OD brass knurled heat-set inserts** (`Ø4.6 mm` bore with `Ø5.2 mm × 0.8 mm` lead-in).
+
+The target insert is the **HANGLIFE M3 x D5 x L4** brass knurled insert (Amazon `B0CS6VZYL8`): 5.0 mm OD, 4.0 mm installed length, M3 internal thread. The McMaster **94180A331** is a *different, tapered* flanged insert (≈4.7 mm body, 5.56 mm flange, 3.8 mm installed length; 5.05 mm max hole / 8° hole taper). It is **not interchangeable** with the straight 5.0 mm insert on the same printed holes — switching to it requires a tapered hole and a flange counterbore. See `cad/vendor/vendor_manifest.yaml`.
 
 | Script | STEP Output | STL / Mesh Output | Print Count | Purpose |
 | :--- | :--- | :--- | :---: | :--- |
